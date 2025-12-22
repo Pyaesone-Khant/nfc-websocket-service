@@ -6,7 +6,14 @@
 	"scripts": {
 		"test": "echo \"Error: no test specified\" && exit 1",
 		"start": "node index.js",
-		"dev": "nodemon index.js"
+		"dev": "nodemon index.js",
+		"pack:win": "pkg index.js --targets node18-win-x64 --output nfc-service.exe",
+		"pack:mac": "pkg index.js --targets node18-macos-arm64 --output nfc-service-macos"
+	},
+	"pkg": {
+		"assets": [
+			"node_modules/@pokusew/pcsclite/build/Release/pcsclite.node"
+		]
 	},
 	"keywords": [],
 	"author": "Pyaesone Khant",
